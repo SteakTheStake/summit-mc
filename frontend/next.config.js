@@ -1,25 +1,9 @@
 /** @type {import('next').NextConfig} */
-const nextConfig = {
-  async rewrites() {
-    return {
-      beforeFiles: [{ source: "/", destination: "/prism/index.html" }],
-      afterFiles: [],
-      fallback: [],
-    };
-  },
-  images: {
-    remotePatterns: [
-      {
-        hostname: "*.patreonusercontent.com",
-      },
-      {
-        hostname: "localhost",
-      },
-      {
-        hostname: "*.summitmc.xyz",
-      },
-    ],
-  },
+module.exports = {
+  output: "export",
+  trailingSlash: true,
+  // Public pack routes ship on Nginx. Account, payment and CMS endpoints need a server.
+  pageExtensions: ["pack.tsx", "pack.jsx"],
+  images: { unoptimized: true },
+  typescript: { tsconfigPath: "tsconfig.pack.json" },
 };
-
-module.exports = nextConfig;

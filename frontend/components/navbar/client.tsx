@@ -20,11 +20,13 @@ export const NavLink = ({
   className?: string;
 }) => {
   const pathname = usePathname();
-  const isActive = pathname === href;
+  const isActive =
+    href === "/" ? pathname === "/" : (pathname + "/").startsWith(href);
 
   return (
     <Link
       href={href}
+      aria-current={isActive ? "page" : undefined}
       className={twMerge(
         "aspect-square rounded-md p-2 px-4 transition-colors hover:bg-zinc-950/50",
         className,
@@ -41,9 +43,7 @@ export const UserProfileDropdown = ({ session }: { session: Session }) => {
   const pathname = usePathname();
 
   useEffect(() => {
-    if (isOpen) {
-      setOpen(false);
-    }
+    setOpen(false);
   }, [pathname]);
 
   if (session && session.user) {

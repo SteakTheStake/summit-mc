@@ -7,13 +7,14 @@ function playSound() {
   const muted = localStorage.getItem("muted");
   if (muted !== "mute") {
     const sound = new Audio("/click.mp3");
-    sound.play();
+    void sound.play().catch(() => {});
     setTimeout(() => sound.remove(), 500);
   }
 }
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {}
-interface LinkButtonProps extends React.LinkHTMLAttributes<HTMLAnchorElement> {
+interface LinkButtonProps
+  extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
   href: string;
   target?: "_blank";
 }
@@ -32,7 +33,7 @@ export const Button: React.FC<ButtonProps> = ({
         className,
       )}
       style={{
-        background: "url(/bgbtn.png)",
+        backgroundImage: "url(/bgbtn.png)",
         backgroundSize: "200% 200%",
         backgroundRepeat: "repeat",
         imageRendering: "pixelated",
@@ -67,7 +68,7 @@ export const LinkButton: React.FC<LinkButtonProps> = ({
         className,
       )}
       style={{
-        background: "url(/bgbtn.png)",
+        backgroundImage: "url(/bgbtn.png)",
         backgroundSize: "200% 200%",
         backgroundRepeat: "no-repeat",
         imageRendering: "pixelated",

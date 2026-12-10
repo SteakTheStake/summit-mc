@@ -1,16 +1,24 @@
+import Link from "next/link";
 import { MuteButton } from "./mute";
 
-export const Footer = () => {
-  return (
-    <footer className="mx-4 my-4 flex max-w-7xl flex-col items-center justify-center gap-2 bg-black/20 backdrop-blur-md rounded-lg p-4 py-16 text-center xl:mx-auto border border-zinc-800/50">
-      <p className="text-xl">
-        &apos;Minecraft&apos; is a trademark of Mojang. This site is not
-        affiliated with Mojang or Microsoft.
+export const Footer = () => (
+  <footer className="site-footer">
+    <div>
+      <Link href="/" className="footer-brand">
+        SummitMC
+      </Link>
+      <p>
+        SummitMC makes and owns Limitless Prism. Bonemeal, LLC owns SummitMC.
       </p>
-      <h1 className="text-2xl text-white">
-        &copy;&nbsp;{new Date().getFullYear()} Summit. All rights reserved.
-      </h1>
+      <small>
+        Minecraft is a trademark of Mojang. An independent resource pack for
+        Minecraft Java Edition.
+      </small>
+    </div>
+    <div className="footer-actions">
+      <a href="https://discord.gg/jfK8ZBZfWH">Community Discord ↗</a>
+      <a href="https://bonemeal.io/">Bonemeal.io ↗</a>
       <MuteButton />
-    </footer>
-  );
-};
+    </div>
+  </footer>
+);

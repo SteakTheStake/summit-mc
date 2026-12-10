@@ -33,8 +33,16 @@ const minecraft = localFont({
 
 import type { Metadata } from "next";
 export const metadata: Metadata = {
-  title: "SummitMC",
-  description: "Minecraft at its peak",
+  metadataBase: new URL("https://summitmc.xyz"),
+  title: {
+    default: "Limitless Prism • SummitMC",
+    template: "%s | Limitless Prism",
+  },
+  description:
+    "SummitMC’s free 64× resource pack for Minecraft Java. Explore in-game captures, LabPBR materials, downloads and the Fabric setup guide.",
+  openGraph: { siteName: "SummitMC", images: ["/prism/media/social.jpg"] },
+  twitter: { card: "summary_large_image", images: ["/prism/media/social.jpg"] },
+  icons: { icon: "/prism/media/prism.png" },
 };
 
 export default function RootLayout({
@@ -46,6 +54,9 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body className={`${minecraft.className} antialiased`}>
         <Providers>
+          <a className="skip-link" href="#main">
+            Skip to content
+          </a>
           <Navbar />
           {children}
           <Footer />

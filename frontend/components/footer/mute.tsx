@@ -35,7 +35,8 @@ export const MuteButton = () => {
       <Button
         className="p-1"
         onClick={updateMuteOptions}
-        aria-label="Mute button click sounds button"
+        aria-label={muted ? "Enable button sounds" : "Mute button sounds"}
+        aria-pressed={muted}
       >
         {muted ? <LucideVolumeX /> : <LucideVolume2 />}
       </Button>
