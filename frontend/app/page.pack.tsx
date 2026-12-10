@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { HeroImage } from "./home";
-import { MaterialViewer } from "@/components/material-viewer";
 import { captures } from "@/lib/prism";
 
 export default function Home() {
@@ -50,26 +49,25 @@ export default function Home() {
             their height flat and use sculpted normals to carry detail within
             their silhouettes.
           </p>
-          <aside className="tool-credit">
-            <Image
-              src="/prism/media/bonemeal.png"
-              width={38}
-              height={38}
-              alt=""
-            />
-            <div>
-              <strong>Made with Bonemeal</strong>
-              <p>
-                SummitMC used Bonemeal to manage texture families and develop
-                Prism’s PBR materials. In Greenhouse, an artist can inspect the
-                matching color, normal and specular maps together and preview
-                changes to relief and shine.
-              </p>
-              <a href="https://bonemeal.io/">Explore Bonemeal.io ↗</a>
-            </div>
-          </aside>
         </div>
-        <MaterialViewer />
+        <aside className="tool-credit">
+          <Image
+            src="/prism/media/bonemeal.png"
+            width={38}
+            height={38}
+            alt=""
+          />
+          <div>
+            <strong>Made with Bonemeal</strong>
+            <p>
+              SummitMC used Bonemeal to manage texture families and develop
+              Prism’s PBR materials. In Greenhouse, an artist can inspect the
+              matching color, normal and specular maps together and preview
+              changes to relief and shine.
+            </p>
+            <a href="https://bonemeal.io/">Explore Bonemeal.io ↗</a>
+          </div>
+        </aside>
       </section>
       <section id="setup" className="trail">
         <div>

@@ -4,7 +4,7 @@
 
 ## Frontend
 
-The site uses the repository’s Next.js App Router in `frontend/app`, the bundled Minecraft typeface, shared navigation, textured buttons, theme switch, star field and click-sound preference. The homepage, Pack Vault, Summit F2 gallery, Journal and Pricing pages are public routes. Gallery captures and material-viewer samples live in `frontend/public/prism/media`.
+The site uses the repository’s Next.js App Router in `frontend/app`, the bundled Minecraft typeface, shared navigation, textured buttons, theme switch, star field and click-sound preference. The homepage, Pack Vault, Summit F2 gallery, Journal and Pricing pages are public routes. Gallery captures live in `frontend/public/prism/media`.
 
 Install dependencies with `npm --prefix frontend ci`. Run `npm --prefix frontend run dev` for development or `npm run build` at the root for a production build. Next generates the deployable site, including hydrated React components and independently accessible pages, in `frontend/out/`.
 
