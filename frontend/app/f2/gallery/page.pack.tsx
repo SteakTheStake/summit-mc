@@ -11,7 +11,8 @@ export default function GalleryPage() {
         <p className="kicker">Summit F2</p>
         <h1>In-game gallery</h1>
         <p>
-          Seven views from the pack. Open a capture to inspect it at full size.
+          {captures.length} views from the pack. Open a capture to inspect it at
+          full size.
         </p>
       </div>
       <div className="gallery-grid">

@@ -1,38 +1,52 @@
 import Image from "next/image";
+import Link from "next/link";
 import { LinkButton } from "@/components/button";
+import { VillageFilm } from "@/components/village-film";
 import { release } from "@/lib/prism";
 
-export const HeroImage = () => (
-  <section className="launch-panel" aria-label="Limitless Prism release">
-    <div className="cover">
-      <Image
-        src="/prism/media/social.jpg"
-        alt=""
-        fill
-        priority
-        sizes="(max-width: 760px) 100vw, 680px"
-      />
-      <h1 className="sr-only">Limitless Prism</h1>
-    </div>
-    <div className="launch-menu">
-      <p className="kicker">SummitMC resource pack</p>
-      <h2>
-        Play Prism <em>3.0</em>
-      </h2>
-      <p>
-        Rustic builds, weathered armor and forests full of texture. Explore
-        SummitMC’s free 64× pack for Minecraft Java.
-      </p>
-      <LinkButton href={release} className="download-tile">
-        Download on Modrinth ↗
-      </LinkButton>
-      <div className="menu-grid">
-        <LinkButton href="/vault/">Pack Vault</LinkButton>
-        <LinkButton href="/f2/">F2 Gallery</LinkButton>
+export function VillageHero() {
+  return (
+    <section id="village" className="village-hero" aria-labelledby="pack-title">
+      <VillageFilm />
+      <div className="hero-copy">
+        <p className="kicker">SummitMC · Java resource pack</p>
+        <h1 id="pack-title">
+          Limitless <em>Prism</em>
+        </h1>
+        <p>
+          Sunlight on cut stone. Lanterns over oak. A rustic 64× world for
+          Minecraft Java, built to catch the light.
+        </p>
+        <div className="hero-actions">
+          <LinkButton href={release} className="download-tile">
+            Download the pack ↗
+          </LinkButton>
+          <Link href="/vault/">Installation guide →</Link>
+        </div>
       </div>
-      <span className="version-line">
-        Java 26.3 <b>·</b> Fabric <b>·</b> LabPBR
-      </span>
-    </div>
-  </section>
-);
+    </section>
+  );
+}
+
+const materials = [
+  { file: "oak_planks", name: "Oak planks" },
+  { file: "cobblestone", name: "Cobblestone" },
+  { file: "copper_block", name: "Copper" },
+];
+export function MaterialSamples() {
+  return (
+    <ul className="material-samples" aria-label="Textures from the pack">
+      {materials.map(({ file, name }) => (
+        <li key={file}>
+          <Image
+            src={`/prism/items/${file}.png`}
+            alt=""
+            width={40}
+            height={40}
+          />
+          <span>{name}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}

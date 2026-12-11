@@ -54,6 +54,15 @@ export default function Vault() {
             </p>
           </details>
           <details>
+            <summary>Match the village film</summary>
+            <p>
+              The village was filmed with Iris, Photon and Voxy. Select Photon
+              in the shader menu and enable its normal and specular mapping
+              options. Enable Voxy terrain rendering and chunk ingestion so the
+              distant landscape fills in as you explore.
+            </p>
+          </details>
+          <details>
             <summary>Turn on shader materials</summary>
             <p>
               For shader lighting, use Iris with a LabPBR-compatible shader such

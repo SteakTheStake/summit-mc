@@ -26,6 +26,23 @@ export const NavLink = ({
   return (
     <Link
       href={href}
+      onKeyDown={(event) => {
+        if (event.altKey || event.metaKey || event.ctrlKey || event.shiftKey)
+          return;
+        const slots = Array.from(
+          event.currentTarget.closest("nav")?.querySelectorAll("a") ?? [],
+        );
+        const here = slots.indexOf(event.currentTarget);
+        if (here < 0) return;
+        if (/^[1-4]$/.test(event.key)) {
+          event.preventDefault();
+          slots[Number(event.key) - 1]?.click();
+        } else if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+          event.preventDefault();
+          const step = event.key === "ArrowLeft" ? -1 : 1;
+          slots[(here + step + slots.length) % slots.length].focus();
+        }
+      }}
       aria-current={isActive ? "page" : undefined}
       className={twMerge(
         "aspect-square rounded-md p-2 px-4 transition-colors hover:bg-zinc-950/50",

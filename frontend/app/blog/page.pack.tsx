@@ -15,6 +15,31 @@ export default function Blog() {
       </div>
       <article className="journal-entry">
         <Image
+          src="/prism/media/village-night.webp"
+          width={1920}
+          height={1080}
+          alt="Lantern light falls across the paths and timber houses of the SummitMC village."
+        />
+        <div>
+          <time dateTime="2026-12-11" className="kicker">
+            December 11, 2026
+          </time>
+          <h2>Eight seconds in the village</h2>
+          <p>
+            The homepage flight starts above the farm and settles beside the
+            birch at the square. Switch to night during the shot to see the
+            lantern posts pick out the same path through the village.
+          </p>
+          <p>
+            We filmed both passes in Minecraft with Flashback. Photon lights the
+            pack’s materials, and Voxy draws the distant terrain from the saved
+            world. Both passes follow the same camera track.
+          </p>
+          <LinkButton href="/#village">Visit the village →</LinkButton>
+        </div>
+      </article>
+      <article className="journal-entry">
+        <Image
           src="/prism/media/armor.webp"
           width={800}
           height={450}

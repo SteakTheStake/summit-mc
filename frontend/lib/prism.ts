@@ -2,10 +2,10 @@ export const project = "https://modrinth.com/resourcepack/limitless-designs";
 export const release = project + "/version/eQKVuLbs";
 
 export const sections = [
-  { href: "/", label: "Home" },
-  { href: "/vault/", label: "Vault" },
-  { href: "/f2/", label: "F2 Gallery" },
-  { href: "/blog/", label: "Journal" },
+  { href: "/", label: "Home", icon: "compass_16" },
+  { href: "/vault/", label: "Vault", icon: "bundle" },
+  { href: "/f2/", label: "F2 Gallery", icon: "spyglass" },
+  { href: "/blog/", label: "Journal", icon: "writable_book" },
 ];
 
 export const captures = [
@@ -46,5 +46,15 @@ export const captures = [
     name: "Out in the pasture",
     caption:
       "Prism's pigs keep their familiar shapes against the green of the meadow.",
+  },
+  {
+    file: "village-day",
+    name: "The afternoon approach",
+    caption: "Lantern posts line the wheat terrace on the approach to the village square.",
+  },
+  {
+    file: "village-night",
+    name: "Lanterns at the square",
+    caption: "Warm pools of light pick out the path and timber frames after dark.",
   },
 ];

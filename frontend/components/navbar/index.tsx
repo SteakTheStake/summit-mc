@@ -12,13 +12,24 @@ export const Navbar = () => (
         <Image src={summit} alt="" width={42} height={42} />
         <span>SummitMC</span>
       </Link>
-      <nav aria-label="Main navigation">
-        {sections.map((link) => (
+      <nav aria-label="Main navigation" aria-describedby="hotbar-help">
+        {sections.map((link, i) => (
           <NavLink key={link.href} href={link.href}>
-            {link.label}
+            <Image
+              src={`/prism/items/${link.icon}.png`}
+              alt=""
+              width={28}
+              height={28}
+            />
+            <span>{link.label}</span>
+            <small aria-hidden="true">{i + 1}</small>
           </NavLink>
         ))}
       </nav>
+      <span className="sr-only" id="hotbar-help">
+        Use arrow keys between hotbar slots, or press a slot number while the
+        navigation has focus.
+      </span>
       <ThemeSwitch />
     </div>
   </header>

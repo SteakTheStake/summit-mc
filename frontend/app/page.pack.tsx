@@ -1,22 +1,22 @@
 import Image from "next/image";
 import Link from "next/link";
-import { HeroImage } from "./home";
+import { MaterialSamples, VillageHero } from "./home";
 import { captures } from "@/lib/prism";
 
 export default function Home() {
   return (
     <main id="main" className="pack-main">
-      <HeroImage />
+      <VillageHero />
       <section id="gallery" className="shelf">
         <div className="shelf-title">
           <div>
             <p className="kicker">Summit F2</p>
-            <h2>From the world</h2>
+            <h2>Biomes of Prism</h2>
           </div>
           <Link href="/f2/">All captures →</Link>
         </div>
         <div className="photo-strip">
-          {[captures[0], captures[4], captures[5]].map((shot) => (
+          {captures.slice(0, 3).map((shot) => (
             <Link
               className="photo-tile"
               href={"/f2/gallery/#" + shot.file}
@@ -38,7 +38,8 @@ export default function Home() {
       <section className="workshop" id="materials">
         <div>
           <p className="kicker">Material workshop</p>
-          <h2>Under the light</h2>
+          <h2>At the workbench</h2>
+          <MaterialSamples />
           <p>
             Run a light across an oak board and its grain starts to show. Prism
             pairs each color texture with LabPBR maps that describe the surface

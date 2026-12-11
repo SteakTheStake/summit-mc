@@ -1,4 +1,5 @@
 import "./globals.css";
+import "./village.css";
 
 import Providers from "./providers";
 import { Navbar } from "@/components/navbar";
@@ -40,8 +41,14 @@ export const metadata: Metadata = {
   },
   description:
     "SummitMC’s free 64× resource pack for Minecraft Java. Explore in-game captures, LabPBR materials, downloads and the Fabric setup guide.",
-  openGraph: { siteName: "SummitMC", images: ["/prism/media/social.jpg"] },
-  twitter: { card: "summary_large_image", images: ["/prism/media/social.jpg"] },
+  openGraph: {
+    siteName: "SummitMC",
+    images: ["/prism/media/village-day.webp"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: ["/prism/media/village-day.webp"],
+  },
   icons: { icon: "/prism/media/prism.png" },
 };
 
