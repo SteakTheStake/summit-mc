@@ -1,3 +1,5 @@
+import "./builder.css";
+import { PackBuilder } from "@/components/pack-builder";
 import type { Metadata } from "next";
 import { LinkButton } from "@/components/button";
 import { project, release } from "@/lib/prism";
@@ -11,13 +13,14 @@ export default function Vault() {
         <p className="kicker">SummitMC downloads</p>
         <h1>Pack Vault</h1>
         <p>
-          Get the free 64× edition and set up Limitless Prism in your Java
-          world.
+          Build a free 64× pack for your Java world, or download the original
+          release.
         </p>
       </div>
-      <div className="vault-grid">
+      <PackBuilder />
+      <div className="vault-grid" id="installation">
         <aside className="release-card">
-          <p className="kicker">Current release</p>
+          <p className="kicker">Original release</p>
           <h2>Limitless Prism 3.0</h2>
           <dl>
             <div>
@@ -47,9 +50,9 @@ export default function Vault() {
           <details open>
             <summary>Install the main pack</summary>
             <p>
-              Download the 3.0 ZIP. In Minecraft, open{" "}
-              <strong>Options → Resource Packs → Open Pack Folder</strong>. Put
-              the ZIP in that folder, enable Limitless Prism in the
+              Download your custom ZIP or the original release. In Minecraft,
+              open <strong>Options → Resource Packs → Open Pack Folder</strong>.
+              Put the ZIP in that folder, enable Limitless Prism in the
               resource-pack list, and select <strong>Done</strong>.
             </p>
           </details>
@@ -75,18 +78,20 @@ export default function Vault() {
             <summary>Adjust foliage and connected textures</summary>
             <p>
               With Respackopts and Mod Menu installed in your Fabric instance,
-              open the pack options to adjust bushy leaves and 3D grass.
-              Compatible texture loaders, including Fusion and Athena, connect
-              supported neighboring tiles.
+              open the original release’s options to adjust bushy leaves and 3D
+              grass. In a custom ZIP, choose foliage on the workbench before
+              downloading. Compatible texture loaders, including Fusion and
+              Athena, connect supported neighboring tiles.
             </p>
           </details>
           <details>
             <summary>Equip 3D tools and optional animations</summary>
             <p>
-              The main pack uses 2D tool sprites. Place the optional 3D Tools
-              pack above the main pack and the mod compatibility pack. For Fresh
-              Animations, install ETF and EMF and place Fresh Animations below
-              Limitless Prism. Vanilla models are the default.
+              Select 3D tools on the 3.0 workbench to include them in one ZIP.
+              The original release uses 2D tool sprites and accepts the separate
+              3D Tools pack above it. For Fresh Animations, install ETF and EMF
+              and place Fresh Animations below Limitless Prism. Vanilla models
+              are the default.
             </p>
           </details>
         </section>

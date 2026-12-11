@@ -1,0 +1,21 @@
+[Unit]
+Description=SummitMC Pack Vault
+After=network.target
+RequiresMountsFor=/mnt/HC_Volume_103728281/summitmc-vault
+
+[Service]
+DynamicUser=yes
+Environment=PYTHONDONTWRITEBYTECODE=1
+EnvironmentFile=/etc/summitmc-vault.env
+ExecStart=/usr/bin/python3 /opt/summitmc-vault/current/server.py --data ${VAULT_DATA}
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
+

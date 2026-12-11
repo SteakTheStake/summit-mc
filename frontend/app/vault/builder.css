@@ -1,0 +1,327 @@
+.craft-bench {
+  scroll-margin-top: 20px;
+  background: var(--panel);
+  border: 2px solid var(--wood-edge);
+  box-shadow: 0 4px 0 #161b182b;
+  margin: 0 0 35px;
+  min-width: 0;
+}
+.craft-heading {
+  background: #30372d;
+  color: #fbf3de;
+  border-bottom: 3px solid #171e18;
+  padding: clamp(16px, 3vw, 30px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.craft-title {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.craft-title img {
+  image-rendering: pixelated;
+  border: 2px solid #171b13;
+  box-shadow: 2px 2px #1c2119;
+}
+.craft-title h2 {
+  font-size: clamp(24px, 3.5vw, 38px);
+  line-height: 1.12;
+}
+.craft-title p {
+  margin: 4px 0 0;
+  color: #e2dfcf;
+  font-size: 14px;
+}
+.craft-version,
+.craft-search {
+  display: grid;
+  gap: 6px;
+  font:
+    650 13px/1.4 system-ui,
+    sans-serif;
+}
+.craft-version select,
+.craft-search input {
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--wood-edge);
+  font:
+    500 15px/1.4 system-ui,
+    sans-serif;
+  padding: 9px 12px;
+  border-radius: 0;
+  max-width: 100%;
+}
+.craft-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(235px, 29%);
+  align-items: start;
+  gap: clamp(18px, 3vw, 36px);
+  padding: clamp(15px, 3vw, 30px);
+}
+.craft-controls,
+.craft-section {
+  min-width: 0;
+}
+.craft-section {
+  padding: 0;
+  margin: 0 0 25px;
+  border: none;
+}
+.craft-section legend,
+.craft-mods summary {
+  font:
+    bold 18px/1.4 system-ui,
+    sans-serif;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+.craft-presets,
+.craft-features {
+  display: grid;
+  gap: 8px;
+}
+.craft-presets {
+  grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+}
+.craft-presets button {
+  border: 1px solid var(--wood-edge);
+  background: var(--raised);
+  color: var(--ink);
+  text-align: left;
+  padding: 12px;
+  position: relative;
+}
+.craft-presets button[aria-pressed="true"] {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, var(--panel));
+}
+.craft-presets button[aria-pressed="true"] span:before {
+  content: "◆ ";
+  color: var(--accent);
+  font-size: 10px;
+  vertical-align: middle;
+}
+.craft-presets button span,
+.feature-choice strong {
+  font-weight: 700;
+}
+.craft-bench small {
+  font:
+    400 13px/1.45 system-ui,
+    sans-serif;
+  color: var(--soft);
+  display: block;
+}
+.craft-presets small,
+.feature-choice small {
+  margin-top: 4px;
+}
+.craft-features {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.feature-choice {
+  display: grid;
+  grid-template-columns: 38px 1fr auto;
+  align-items: start;
+  gap: 9px;
+  padding: 12px 10px;
+  border: 1px solid var(--line);
+  cursor: pointer;
+  font:
+    15px/1.3 system-ui,
+    sans-serif;
+}
+.craft-slot {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  background: var(--raised);
+  border: 1px solid var(--line);
+  box-shadow: inset 1px 2px #0002;
+}
+.craft-slot img,
+.craft-output img {
+  image-rendering: pixelated;
+  object-fit: contain;
+}
+.craft-bench input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--strong);
+  margin: 2px 0;
+}
+.feature-choice.unavailable {
+  cursor: default;
+}
+.feature-choice.unavailable img {
+  filter: grayscale(1);
+}
+.craft-mods {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+.craft-mods summary {
+  cursor: pointer;
+  margin: 0;
+}
+.craft-mods summary span {
+  font:
+    500 13px/1.4 system-ui,
+    sans-serif;
+  color: var(--soft);
+  margin-left: 8px;
+}
+.craft-mods p,
+.craft-hint,
+.craft-receipt p {
+  font-size: 14px;
+  margin: 8px 0;
+}
+.craft-search {
+  margin: 12px 0;
+}
+.craft-mod-list {
+  max-height: 215px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--line);
+  padding: 8px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px 8px;
+}
+.craft-mod-list label {
+  font:
+    500 14px/1.5 system-ui,
+    sans-serif;
+  padding: 5px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  cursor: pointer;
+  gap: 6px;
+  overflow-wrap: anywhere;
+}
+.craft-clear,
+.craft-loading button {
+  text-decoration: underline;
+  color: var(--strong);
+  margin-top: 8px;
+}
+.craft-bench :is(input, select, button, a, summary):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.craft-output {
+  background: var(--raised);
+  border: 1px solid var(--wood-edge);
+  padding: 16px;
+  box-shadow:
+    inset 1px 1px #ffffff38,
+    inset -1px -1px #0001;
+  min-width: 0;
+}
+.craft-output-band {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid var(--wood-edge);
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+}
+.craft-output h3 {
+  font-size: 22px;
+  line-height: 1.2;
+}
+.craft-receipt {
+  font:
+    500 15px/1.4 system-ui,
+    sans-serif;
+}
+.craft-receipt > :is(strong, span) {
+  display: block;
+}
+.craft-receipt span {
+  font-size: 13px;
+  color: var(--soft);
+}
+.craft-receipt ul {
+  list-style: square;
+  padding-left: 18px;
+  margin: 12px 0;
+}
+.craft-receipt li::marker {
+  color: var(--accent);
+}
+.craft-receipt p {
+  max-height: 130px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+.craft-download {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 13px 12px;
+  margin: 16px 0 8px;
+  color: #fffbee;
+  background: #3c593a;
+  border: 2px solid #293d29;
+  box-shadow:
+    inset 1px 2px #ffffff30,
+    0 2px #263325;
+  text-decoration: none;
+  font-size: 17px;
+}
+.craft-download:hover {
+  background: #4b6841;
+}
+.craft-compat {
+  display: block;
+  font:
+    650 13px/1.5 system-ui,
+    sans-serif;
+  color: var(--strong);
+  text-decoration: underline;
+  padding: 7px 0;
+}
+.craft-hint {
+  font-size: 12px;
+  line-height: 1.5;
+}
+.craft-loading {
+  padding: 22px;
+}
+@media (max-width: 900px) {
+  .craft-features {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 720px) {
+  .craft-layout {
+    grid-template-columns: 1fr;
+  }
+  .craft-title {
+    gap: 10px;
+  }
+  .craft-version {
+    width: 100%;
+  }
+}
+@media (max-width: 470px) {
+  .craft-presets,
+  .craft-mod-list {
+    grid-template-columns: 1fr;
+  }
+  .craft-presets button {
+    padding: 9px 11px;
+  }
+}

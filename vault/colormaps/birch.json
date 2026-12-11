@@ -1,0 +1,7 @@
+{
+  "x_axis": "biome_id",
+  "y_axis": "0.5+0.22*r.noise(o.x()/180,o.z()/235)+0.12*r.noise(o.x()/490,o.z()/530)",
+  "biome_id_mapper": "minecraft:vanilla_biomes",
+  "biome_blend": true,
+  "default_color": 9551184
+}

@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { LinkButton } from "@/components/button";
 import { VillageFilm } from "@/components/village-film";
-import { release } from "@/lib/prism";
 
 export function VillageHero() {
   return (
@@ -18,10 +17,10 @@ export function VillageHero() {
           Minecraft Java, built to catch the light.
         </p>
         <div className="hero-actions">
-          <LinkButton href={release} className="download-tile">
-            Download the pack ↗
+          <LinkButton href="/vault/#builder" className="download-tile">
+            Build your pack →
           </LinkButton>
-          <Link href="/vault/">Installation guide →</Link>
+          <Link href="/vault/#installation">Installation guide →</Link>
         </div>
       </div>
     </section>
